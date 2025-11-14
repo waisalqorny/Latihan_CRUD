@@ -1,0 +1,115 @@
+/* public/css/glass-theme.css */
+
+/* --- 1. Pengaturan Dasar & Latar Belakang --- */
+body {
+    /* Latar belakang gelap dengan sedikit gradien.
+      Efek 'blur' dari glassmorphism perlu sesuatu di belakangnya untuk diblur.
+    */
+    background: linear-gradient(135deg, #2a2a2a, #0f0f0f);
+    background-attachment: fixed; /* Membuat background tidak ikut scroll */
+    color: #eee; /* Mengubah warna teks default menjadi terang */
+}
+
+/* --- 2. Efek Kaca untuk Navbar --- */
+/* Kita menimpa (override) kelas .bg-primary bawaan Bootstrap
+  agar menjadi tembus pandang (glass).
+*/
+.navbar.bg-primary {
+    background: rgba(30, 30, 30, 0.4) !important; /* Latar belakang transparan */
+    backdrop-filter: blur(10px); /* Efek blur */
+    -webkit-backdrop-filter: blur(10px); /* Dukungan Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Garis tepi kaca */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 3. Efek Kaca untuk Elemen Utama (Kartu) --- */
+/*
+  Ini adalah inti dari tema glass. Kita target semua .card
+  (kotak login, kotak dashboard, tabel, form)
+*/
+.card {
+    background: rgba(35, 35, 35, 0.4) !important; /* Latar belakang transparan */
+    backdrop-filter: blur(12px); /* Efek blur */
+    -webkit-backdrop-filter: blur(12px); /* Dukungan Safari */
+    
+    /* Hapus border bawaan Bootstrap dan ganti dengan border kaca */
+    border: 1px solid rgba(255, 255, 255, 0.15) !important; 
+    
+    /* Ganti bayangan (shadow) bawaan Bootstrap */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+    
+    border-radius: 12px !important; /* Pastikan sudutnya tumpul */
+    color: #eee; /* Warna teks di dalam kartu */
+}
+
+/* --- 4. Penyesuaian Teks & Judul --- */
+h2, h3, h4, h5, h6, .card-body {
+    color: #ffffff; /* Pastikan semua judul dan teks di kartu berwarna putih */
+}
+
+p, .text-muted, .text-secondary {
+    color: #ccc !important; /* Warna teks abu-abu terang */
+}
+
+/* --- 5. Penyesuaian Form (Input) --- */
+.form-label {
+    color: #ddd; /* Warna label form */
+}
+
+.form-control {
+    background: rgba(50, 50, 50, 0.5); /* Latar belakang input transparan */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Border kaca */
+    color: #fff; /* Warna teks saat mengetik */
+    border-radius: 8px;
+}
+
+/* Warna placeholder (teks 'hint') */
+.form-control::placeholder {
+    color: #aaa;
+}
+
+/* Saat input di-klik (focus) */
+.form-control:focus {
+    background: rgba(60, 60, 60, 0.7);
+    color: #fff;
+    box-shadow: none; /* Hapus bayangan focus biru bawaan Bootstrap */
+    border-color: #007bff; /* Ganti dengan border biru solid */
+}
+
+/* --- 6. Penyesuaian Tabel (di crud/index) --- */
+.table {
+    color: #eee; /* Warna teks tabel */
+    border-color: rgba(255, 255, 255, 0.15); /* Warna garis tabel */
+}
+
+/* Mengatur warna header tabel (biru) */
+.table-primary {
+    --bs-table-bg: rgba(0, 123, 255, 0.3);
+    --bs-table-border-color: rgba(0, 123, 255, 0.5);
+    color: #fff;
+}
+
+/* Mengatur warna baris 'zebra' (striped) */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.03); /* Latar transparan super tipis */
+    color: #eee;
+}
+
+/* Menyamakan warna border di dalam tabel */
+.table > :not(caption) > * > * {
+    border-bottom-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --- 7. Penyesuaian Alert (Pesan Error) --- */
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.3); /* Merah transparan */
+    border-color: rgba(220, 53, 69, 0.5);
+    color: #f8d7da;
+}
+
+.alert-success {
+    background-color: rgba(25, 135, 84, 0.3); /* Hijau transparan */
+    border-color: rgba(25, 135, 84, 0.5);
+    color: #d1e7dd;
+}
